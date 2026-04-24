@@ -1,0 +1,166 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600&family=Space+Grotesk:wght@300;400;500;600&display=swap');
+@import "tailwindcss";
+
+:root {
+  --bg-base:        #080b10;
+  --bg-panel:       #0d1117;
+  --bg-panel-hover: #111820;
+  --bg-glass:       rgba(13, 17, 23, 0.82);
+  --border-subtle:  rgba(255, 255, 255, 0.055);
+  --border-active:  rgba(255, 255, 255, 0.12);
+
+  --red:            #e24b4a;
+  --red-dim:        rgba(226, 75, 74, 0.12);
+  --amber:          #ef9f27;
+  --amber-dim:      rgba(239, 159, 39, 0.12);
+  --yellow:         #fac775;
+  --yellow-dim:     rgba(250, 199, 117, 0.08);
+  --teal:           #1d9e75;
+  --teal-dim:       rgba(29, 158, 117, 0.12);
+  --blue:           #378add;
+  --blue-dim:       rgba(55, 138, 221, 0.1);
+
+  --text-primary:   rgba(220, 230, 240, 0.95);
+  --text-secondary: rgba(180, 195, 210, 0.65);
+  --text-muted:     rgba(140, 160, 175, 0.45);
+
+  --font-mono:      'JetBrains Mono', monospace;
+  --font-sans:      'Space Grotesk', sans-serif;
+
+  --radius-sm:      4px;
+  --radius-md:      8px;
+  --radius-lg:      12px;
+  --radius-xl:      16px;
+}
+
+/* ── Global Reset ──────────────────────────────────────────── */
+
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  width: 100%;
+  height: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--bg-base);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Scrollbar ──────────────────────────────────────────────── */
+
+::-webkit-scrollbar {
+  width: 3px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+/* ── Keyframe Animations ───────────────────────────────────── */
+
+@keyframes ping {
+  0% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  100% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+
+@keyframes dash-flow {
+  to {
+    stroke-dashoffset: -20;
+  }
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.2; }
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.5;
+  }
+  100% {
+    transform: scale(1.8);
+    opacity: 0;
+  }
+}
+
+@keyframes subtle-glow {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 0.8; }
+}
+
+/* ── Utility Classes ───────────────────────────────────────── */
+
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+.font-sans {
+  font-family: var(--font-sans);
+}
+
+.section-label {
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+}
+
+.data-value {
+  font-family: var(--font-mono);
+  font-size: 22px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.body-text {
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+/* ── D3 Network Map Grid ───────────────────────────────────── */
+
+.network-grid line {
+  stroke: rgba(255, 255, 255, 0.025);
+  stroke-width: 0.5;
+}
+
+.network-edge {
+  animation: dash-flow 1.2s linear infinite;
+}
+
+.node-pulse {
+  animation: pulse-ring 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+/* ── Attack Burst Banner ───────────────────────────────────── */
+
+.burst-blink {
+  animation: blink 0.8s ease-in-out infinite;
+}
